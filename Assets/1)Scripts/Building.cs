@@ -20,14 +20,15 @@ public class Building : MonoBehaviour,IMouseClick
     private void Start()
     {
         text.text=waterTakenQuantity.ToString()+"ML";
-        waterIndicatorImage.color=Color.green;
+        //waterIndicatorImage.color=Color.green;
         curretTimer = timer;
         WaterUsageTimer = waterTakenQuantity / 2;
         currentWaterUsageTimer = WaterUsageTimer;
         IsWatered();
     }
     void IMouseClick.OnMouseClick()
-    {       
+    {
+        if (isWatered) return;
         Storage.distributeWaterEvent?.Invoke(waterTakenQuantity,this.transform.position,this);
     }
    
@@ -48,6 +49,7 @@ public class Building : MonoBehaviour,IMouseClick
         text.gameObject.SetActive(false);
         waterIndicatorImage.color = Color.green;
         curretTimer = timer;
+        waterIndicatorSlider.value=curretTimer;
         currentWaterUsageTimer = WaterUsageTimer;
         StartCoroutine(WaterUsageTimerStart());
     }
